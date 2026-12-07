@@ -6,6 +6,7 @@
     <title>Dashboard | ZSA Campus</title>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/dashboard.css">
+    <script src="/runtime-mode.js" defer></script>
 </head>
 <body class="dashboard-page">
     <header class="site-header">
@@ -21,9 +22,9 @@
     <main class="page-shell dashboard-shell">
         <section class="page-intro dashboard-hero">
             <div class="hero-copy">
-                <p class="eyebrow">Public demo</p>
+                <p class="eyebrow" data-local-text="Local development">Public demo</p>
                 <h1>Dashboard</h1>
-                <p class="lead">Choose a directory to explore fictional sample records. Changes are temporary and are not saved.</p>
+                <p class="lead" data-local-text="Choose a directory to view and manage records in your local MongoDB database.">Choose a directory to explore fictional sample records. Changes are temporary and are not saved.</p>
             </div>
             <div class="hero-art" aria-hidden="true">
                 <span class="art-disc"></span>
@@ -45,14 +46,14 @@
                 <span class="feature-mark" aria-hidden="true">S</span>
                 <span class="card-arrow" aria-hidden="true">↗</span>
                 <h2>Students</h2>
-                <p>Explore fictional course and year-level examples.</p>
+                <p data-local-text="View and manage course and year-level records.">Explore fictional course and year-level examples.</p>
                 <a class="primary-link" href="/students">View students</a>
             </article>
             <article class="feature-card">
                 <span class="feature-mark feature-mark-teacher" aria-hidden="true">T</span>
                 <span class="card-arrow" aria-hidden="true">↗</span>
                 <h2>Teachers</h2>
-                <p>Explore fictional department and subject examples.</p>
+                <p data-local-text="View and manage department and subject records.">Explore fictional department and subject examples.</p>
                 <a class="primary-link" href="/teachers">View teachers</a>
             </article>
         </section>

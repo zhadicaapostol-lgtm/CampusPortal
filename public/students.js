@@ -6,6 +6,9 @@ const cancelEditButton = document.querySelector('#cancel-edit');
 const formMessage = document.querySelector('#form-message');
 const listMessage = document.querySelector('#list-message');
 const studentSearch = document.querySelector('#student-search');
+const modeLabel = document.querySelector('#page-mode-label');
+const pageDescription = document.querySelector('#page-description');
+const recordsTitle = document.querySelector('#records-title');
 
 const demoStudents = [
     { _id: 'demo-student-001', name: 'Alex Rivera', email: 'student1@example.com', course: 'BSIT', yearLevel: 2 },
@@ -13,6 +16,7 @@ const demoStudents = [
     { _id: 'demo-student-003', name: 'Casey Morgan', email: 'student3@example.com', course: 'BSIT', yearLevel: 4 },
 ];
 
+let demoMode = true;
 let editingStudentId = null;
 let allStudents = demoStudents.map((student) => ({ ...student }));
 
@@ -25,6 +29,24 @@ function showMessage(element, message = '', kind = '') {
     }
 }
 
+async function requestStudents(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        credentials: 'same-origin',
+        headers: {
+            ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+            ...options.headers,
+        },
+    });
+
+    if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        throw new Error(result.message || 'The request could not be completed.');
+    }
+
+    return response.status === 204 ? null : response.json();
+}
+
 function addCell(row, value, className = '') {
     const cell = document.createElement('td');
     cell.textContent = value;
@@ -33,7 +55,7 @@ function addCell(row, value, className = '') {
     return cell;
 }
 
-function renderStudents(students, emptyMessage = 'No sample student records.') {
+function renderStudents(students, emptyMessage = 'No student records yet.') {
     studentList.replaceChildren();
 
     if (students.length === 0) {
@@ -46,7 +68,7 @@ function renderStudents(students, emptyMessage = 'No sample student records.') {
 
     for (const student of students) {
         const row = document.createElement('tr');
-        const idCell = addCell(row, student._id.slice(-6), 'student-id');
+        const idCell = addCell(row, demoMode ? student._id.slice(-6) : `${student._id.slice(0, 8)}…`, 'student-id');
         idCell.title = student._id;
         addCell(row, student.name, 'student-name');
         addCell(row, student.email);
@@ -81,12 +103,28 @@ function renderFilteredStudents() {
             .some((value) => String(value).toLocaleLowerCase().includes(query))
     );
 
-    renderStudents(filteredStudents, query ? 'No sample students match your search.' : 'No sample student records.');
+    const emptyMessage = demoMode ? 'No sample students match your search.' : 'No students match your search.';
+    renderStudents(filteredStudents, emptyMessage);
 }
 
-function loadStudents() {
-    renderFilteredStudents();
-    showMessage(listMessage, 'Public demo: sample records only. Changes reset when this page is refreshed.');
+async function loadStudents() {
+    if (demoMode) {
+        renderFilteredStudents();
+        showMessage(listMessage, 'Public demo: sample records only. Changes reset when this page is refreshed.');
+        return;
+    }
+
+    showMessage(listMessage, 'Loading local student records...');
+    try {
+        const result = await requestStudents('/api/students?limit=100');
+        allStudents = Array.isArray(result) ? result : (result.students || []);
+        renderFilteredStudents();
+        showMessage(listMessage, 'Showing records from your local MongoDB database.');
+    } catch (error) {
+        allStudents = [];
+        renderFilteredStudents();
+        showMessage(listMessage, error.message, 'error');
+    }
 }
 
 function beginEdit(student) {
@@ -95,7 +133,7 @@ function beginEdit(student) {
     studentForm.elements.email.value = student.email;
     studentForm.elements.course.value = student.course;
     studentForm.elements.yearLevel.value = student.yearLevel;
-    formTitle.textContent = 'Update sample student';
+    formTitle.textContent = demoMode ? 'Update sample student' : 'Update student';
     submitButton.textContent = 'Save changes';
     cancelEditButton.hidden = false;
     showMessage(formMessage, `Editing ${student.name}.`);
@@ -105,22 +143,31 @@ function beginEdit(student) {
 function resetForm() {
     editingStudentId = null;
     studentForm.reset();
-    formTitle.textContent = 'Add sample student';
-    submitButton.textContent = 'Add sample student';
+    formTitle.textContent = demoMode ? 'Add sample student' : 'Add student';
+    submitButton.textContent = demoMode ? 'Add sample student' : 'Add student';
     cancelEditButton.hidden = true;
     showMessage(formMessage);
 }
 
-function deleteStudent(student) {
-    if (!window.confirm(`Remove ${student.name} from this demo? This will not change the database.`)) return;
+async function deleteStudent(student) {
+    if (!window.confirm(`Remove ${student.name}${demoMode ? ' from this demo' : "'s record"}?${demoMode ? ' This will not change the database.' : ''}`)) return;
 
-    allStudents = allStudents.filter((record) => record._id !== student._id);
-    if (editingStudentId === student._id) resetForm();
-    loadStudents();
-    showMessage(formMessage, 'Sample record removed from this demo.', 'success');
+    try {
+        if (demoMode) {
+            allStudents = allStudents.filter((record) => record._id !== student._id);
+        } else {
+            await requestStudents(`/api/students/${encodeURIComponent(student._id)}`, { method: 'DELETE' });
+        }
+
+        if (editingStudentId === student._id) resetForm();
+        await loadStudents();
+        showMessage(formMessage, demoMode ? 'Sample record removed from this demo.' : 'Student record deleted.', 'success');
+    } catch (error) {
+        showMessage(listMessage, error.message, 'error');
+    }
 }
 
-studentForm.addEventListener('submit', (event) => {
+studentForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const data = new FormData(studentForm);
@@ -131,20 +178,60 @@ studentForm.addEventListener('submit', (event) => {
         yearLevel: Number(data.get('yearLevel')),
     };
 
-    if (editingStudentId) {
-        allStudents = allStudents.map((record) =>
-            record._id === editingStudentId ? { ...student, _id: record._id } : record
-        );
-    } else {
-        allStudents.unshift({ ...student, _id: `demo-student-${Date.now()}` });
-    }
+    try {
+        if (demoMode) {
+            if (editingStudentId) {
+                allStudents = allStudents.map((record) =>
+                    record._id === editingStudentId ? { ...student, _id: record._id } : record
+                );
+            } else {
+                allStudents.unshift({ ...student, _id: `demo-student-${Date.now()}-${Math.random().toString(36).slice(2, 6)}` });
+            }
+        } else {
+            const url = editingStudentId
+                ? `/api/students/${encodeURIComponent(editingStudentId)}`
+                : '/api/students';
+            await requestStudents(url, {
+                method: editingStudentId ? 'PUT' : 'POST',
+                body: JSON.stringify(student),
+            });
+        }
 
-    resetForm();
-    showMessage(formMessage, 'Sample record updated in this demo only.', 'success');
-    loadStudents();
+        const message = demoMode
+            ? 'Sample record updated in this demo only.'
+            : (editingStudentId ? 'Student details updated.' : 'Student added to your local database.');
+        resetForm();
+        showMessage(formMessage, message, 'success');
+        await loadStudents();
+    } catch (error) {
+        showMessage(formMessage, error.message, 'error');
+    }
 });
 
 cancelEditButton.addEventListener('click', resetForm);
 document.querySelector('#refresh-students').addEventListener('click', loadStudents);
 studentSearch.addEventListener('input', renderFilteredStudents);
-loadStudents();
+
+async function initializeStudentPage() {
+    try {
+        const response = await fetch('/runtime-config', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Could not load the app mode. Refresh the page.');
+        const config = await response.json();
+        demoMode = config.demoMode === true;
+
+        modeLabel.textContent = demoMode ? 'Public demo' : 'Local development';
+        pageDescription.textContent = demoMode
+            ? 'Explore fictional sample records. This public demo is not connected to the student database.'
+            : 'Manage student records in your local MongoDB database. Changes save while the local server is running.';
+        recordsTitle.textContent = demoMode ? 'Sample students' : 'All students';
+        resetForm();
+        allStudents = demoMode ? demoStudents.map((student) => ({ ...student })) : [];
+        await loadStudents();
+    } catch (error) {
+        allStudents = [];
+        renderStudents([]);
+        showMessage(listMessage, error.message, 'error');
+    }
+}
+
+initializeStudentPage();

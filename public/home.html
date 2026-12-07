@@ -6,6 +6,7 @@
     <title>ZSA Campus | Campus records</title>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/home.css">
+    <script src="/runtime-mode.js" defer></script>
 </head>
 <body class="home-route">
     <header class="site-header">
@@ -21,9 +22,9 @@
     <main class="page-shell home-page">
         <section class="page-intro home-hero">
             <div class="home-copy">
-                <p class="eyebrow">Public demo</p>
+                <p class="eyebrow" data-local-text="Local development">Public demo</p>
                 <h1>Welcome to ZSA Campus</h1>
-                <p class="lead">Explore a campus records demo with fictional sample data. Changes are temporary and are not saved to the database.</p>
+                <p class="lead" data-local-text="Manage student and teacher records in your local MongoDB database. Changes you make here save to that database.">Explore a campus records demo with fictional sample data. Changes are temporary and are not saved to the database.</p>
             </div>
             <div class="home-art" aria-hidden="true">
                 <span class="home-art-glow"></span>
@@ -45,16 +46,16 @@
                 <span class="home-card-mark" aria-hidden="true">S</span>
                 <span class="home-card-arrow" aria-hidden="true">↗</span>
                 <p class="card-kicker">Student records</p>
-                <h2>Student directory</h2>
-                <p>Browse fictional student names, example emails, courses, and year levels.</p>
+                <h2 data-local-text="Manage students">Student directory</h2>
+                <p data-local-text="View and manage student records from your local MongoDB database.">Browse fictional student names, example emails, courses, and year levels.</p>
                 <a class="primary-link" href="/students">Open students</a>
             </article>
             <article class="feature-card">
                 <span class="home-card-mark home-card-mark-teacher" aria-hidden="true">T</span>
                 <span class="home-card-arrow" aria-hidden="true">↗</span>
                 <p class="card-kicker">Teacher records</p>
-                <h2>Teacher directory</h2>
-                <p>Browse fictional teacher names, example emails, departments, and subjects.</p>
+                <h2 data-local-text="Manage teachers">Teacher directory</h2>
+                <p data-local-text="View and manage teacher records from your local MongoDB database.">Browse fictional teacher names, example emails, departments, and subjects.</p>
                 <a class="primary-link" href="/teachers">Open teachers</a>
             </article>
         </section>

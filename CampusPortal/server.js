@@ -8,6 +8,8 @@ const mongoose = require('mongoose');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const legacyPublicDirectory = path.join(__dirname, '..', 'public');
+const isPublicDemo = process.env.NODE_ENV !== 'development';
+const bindHost = isPublicDemo ? '0.0.0.0' : '127.0.0.1';
 
 const adminRoutes = require('./routes/adminRoutes');
 const studentRoutes = require('./routes/studentRoutes');
@@ -32,10 +34,19 @@ app.get('/health', (req, res) => {
     res.json({ status: 'ok', database: 'connected' });
 });
 
+app.get('/runtime-config', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json({ demoMode: isPublicDemo });
+});
+
 app.use(maintenanceMiddleware);
 app.use('/assets', express.static(path.join(__dirname, 'public', 'assets')));
 
-app.use(['/admin', '/api/students', '/api/teachers'], requireAdminAuth);
+const requireRecordAuth = isPublicDemo
+    ? requireAdminAuth
+    : (req, res, next) => next();
+
+app.use(['/admin', '/api/students', '/api/teachers'], requireRecordAuth);
 app.use('/admin', adminRoutes);
 app.use('/student', studentRoutes);
 app.use('/teacher', teacherRoutes);
@@ -117,7 +128,7 @@ app.use((error, req, res, next) => {
 async function startServer() {
     try {
         await connectToDatabase();
-        app.listen(PORT, '0.0.0.0', () => {
+        app.listen(PORT, bindHost, () => {
             console.log(`Campus Portal listening on port ${PORT}`);
         });
     } catch (error) {
