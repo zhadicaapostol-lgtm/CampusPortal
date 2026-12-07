@@ -22,6 +22,7 @@ function showMessage(element, message = '', kind = '') {
 async function requestTeachers(url, options = {}) {
     const response = await fetch(url, {
         ...options,
+        credentials: 'same-origin',
         headers: {
             ...(options.body ? { 'Content-Type': 'application/json' } : {}),
             ...options.headers,
@@ -99,7 +100,8 @@ async function loadTeachers() {
     showMessage(listMessage, 'Loading teacher records...');
 
     try {
-        allTeachers = await requestTeachers('/api/teachers');
+        const result = await requestTeachers('/api/teachers?limit=100');
+        allTeachers = Array.isArray(result) ? result : (result.teachers || []);
         renderFilteredTeachers();
         showMessage(listMessage);
     } catch (error) {

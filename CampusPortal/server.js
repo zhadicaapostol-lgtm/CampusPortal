@@ -7,6 +7,7 @@ const mongoose = require('mongoose');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const legacyPublicDirectory = path.join(__dirname, '..', 'public');
 
 const adminRoutes = require('./routes/adminRoutes');
 const studentRoutes = require('./routes/studentRoutes');
@@ -42,51 +43,33 @@ app.use('/staff', staffRoutes);
 app.use('/api/students', apiStudentRoutes);
 app.use('/api/teachers', apiTeacherRoutes);
 
+function sendLegacyPage(filename) {
+    return (req, res, next) => {
+        res.sendFile(path.join(legacyPublicDirectory, filename), (error) => {
+            if (error) next(error);
+        });
+    };
+}
+
+app.get(['/', '/home'], sendLegacyPage('home.html'));
+app.get('/contact', sendLegacyPage('contact.html'));
+app.get('/dashboard', sendLegacyPage('dashboard.html'));
+app.get('/students', requireAdminAuth, sendLegacyPage('students.html'));
+app.get('/teachers', requireAdminAuth, sendLegacyPage('teachers.html'));
+
+// Keep HTML behind named routes so direct .html URLs cannot bypass page access checks.
+app.use((req, res, next) => {
+    if (path.extname(req.path).toLowerCase() === '.html') {
+        return res.sendStatus(404);
+    }
+    next();
+});
+app.use(express.static(legacyPublicDirectory, { index: false, dotfiles: 'deny' }));
+
 app.use('/api', (req, res) => {
     res.status(404).json({ message: 'API endpoint not found.' });
 });
 
-
-app.get('/', (req, res) => {
-    res.send(`
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <meta name="theme-color" content="#102e3b">
-            <title>ZSA Campus</title>
-            <link rel="stylesheet" href="/assets/portal.css">
-        </head>
-        <body>
-            <header class="portal-header">
-                <a class="portal-brand" href="/"><span class="brand-mark">Z</span><span>ZSA <strong>CAMPUS</strong></span></a>
-            </header>
-            <main class="portal-main">
-                <section class="page-heading">
-                    <div>
-                        <h1>Campus Portal</h1>
-                        <p class="intro-copy">Welcome to the Campus Portal.</p>
-                    </div>
-                    <div class="hero-illustration" aria-hidden="true">
-                        <span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span>
-                        <span class="grade-sheet sheet-back"></span><span class="grade-sheet sheet-front"><i></i><i></i><i></i><i></i></span><span class="grade-seal">✓</span>
-                    </div>
-                </section>
-                <section class="portal-card" aria-labelledby="dashboard-title">
-                    <div class="section-heading"><h2 id="dashboard-title">Select Your Dashboard</h2></div>
-                    <div class="portal-grid">
-                        <article class="portal-card"><span class="card-icon" aria-hidden="true">A</span><a class="dashboard-link" href="/admin/dashboard">Admin Dashboard</a></article>
-                        <article class="portal-card"><span class="card-icon" aria-hidden="true">S</span><a class="dashboard-link" href="/student/dashboard">Student Dashboard</a></article>
-                        <article class="portal-card"><span class="card-icon" aria-hidden="true">T</span><a class="dashboard-link" href="/teacher/dashboard">Teacher Dashboard</a></article>
-                        <article class="portal-card"><span class="card-icon" aria-hidden="true">ST</span><a class="dashboard-link" href="/staff/dashboard">Non-Teaching Staff Dashboard</a></article>
-                    </div>
-                </section>
-            </main>
-        </body>
-        </html>
-    `);
-});
 
 // 404 page
 app.use((req, res) => {
