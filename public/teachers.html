@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Records | ZSA Campus</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/teachers.css">
+    <link rel="stylesheet" href="/campus-ui.css">
+    <script src="/teachers.js" defer></script>
+</head>
+<body class="teacher-records-page">
+    <header class="site-header">
+        <a class="brand" href="/">ZSA CAMPUS</a>
+        <nav aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/contact">Contact</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/students">Students</a>
+            <a class="active" href="/teachers">Teachers</a>
+        </nav>
+    </header>
+
+    <main class="teacher-page">
+        <section class="teacher-intro">
+            <div>
+                <p class="intro-label"><span class="status-dot"></span> Campus administration</p>
+                <h1>Teacher Management</h1>
+                <p>Manage teacher information and keep records up to date.</p>
+            </div>
+            <span class="intro-tag">RECORDS <strong> / </strong> TEACHERS</span>
+        </section>
+
+        <div class="teacher-layout">
+            <section class="teacher-card form-card" aria-labelledby="form-title">
+                <div class="card-heading">
+                    <div>
+                        <p class="card-kicker">RECORD MANAGEMENT</p>
+                        <h2 id="form-title">Add teacher</h2>
+                    </div>
+                </div>
+
+                <form id="teacher-form">
+                    <div class="form-field">
+                        <label for="name">Full name</label>
+                        <input id="name" name="name" type="text" placeholder="Maria Santos" autocomplete="name" required maxlength="100">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email address</label>
+                        <input id="email" name="email" type="email" placeholder="maria@example.com" autocomplete="email" required maxlength="254">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="department">Department</label>
+                        <input id="department" name="department" type="text" placeholder="Information Technology" required maxlength="100">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="subject">Subject</label>
+                        <input id="subject" name="subject" type="text" placeholder="Web Development" required maxlength="100">
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="primary-button" id="submit-button" type="submit">Add teacher</button>
+                        <button class="text-button" id="cancel-edit" type="button" hidden>Cancel</button>
+                    </div>
+                    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="teacher-card records-card" aria-labelledby="records-title">
+                <div class="card-heading records-heading">
+                    <div>
+                        <p class="card-kicker">DIRECTORY</p>
+                        <h2 id="records-title">All teachers</h2>
+                    </div>
+                    <div class="record-tools">
+                        <label class="visually-hidden" for="teacher-search">Search teachers</label>
+                        <input id="teacher-search" type="search" placeholder="Search teachers..." autocomplete="off">
+                        <button class="refresh-button" id="refresh-teachers" type="button">Refresh list</button>
+                    </div>
+                </div>
+                <p id="list-message" class="list-message" role="status" aria-live="polite"></p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Department</th>
+                                <th scope="col">Subject</th>
+                                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-list">
+                            <tr><td class="empty-state" colspan="6">Loading teacher records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102e3b">
+    <title>Manage Users | ZSA Campus</title>
+    <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+    <header class="portal-header">
+        <a class="portal-brand" href="/"><span class="brand-mark">Z</span><span>ZSA <strong>CAMPUS</strong></span></a>
+        <nav class="portal-nav" aria-label="Navigation">
+            <a href="/admin/dashboard">Dashboard</a>
+            <a class="active" href="/admin/users" aria-current="page">Manage Users</a>
+            <a href="/admin/teachers">Manage Teachers</a>
+            <a href="/admin/settings">System Settings</a>
+        </nav>
+    </header>
+    <main class="portal-main">
+        <div class="breadcrumbs"><a href="/admin/dashboard">Dashboard</a><span aria-hidden="true">/</span><span>Manage Users</span></div>
+        <section class="page-heading">
+            <div><h1>User Management</h1><p class="intro-copy">View sample user accounts in the campus system.</p></div>
+            <div class="hero-illustration" aria-hidden="true"><span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span><span class="grade-sheet sheet-back"></span><span class="grade-sheet sheet-front"><i></i><i></i><i></i><i></i></span><span class="grade-seal"></span></div>
+        </section>
+        <section class="portal-card" aria-labelledby="registered-users-title">
+            <div class="section-heading"><h2 id="registered-users-title">Registered Users</h2></div>
+            <ul class="profile-list">
+                <li><span class="profile-initials">JD</span><span>Juan Dela Cruz</span><span class="profile-role">Student</span></li>
+                <li><span class="profile-initials">MS</span><span>Maria Santos</span><span class="profile-role">Teacher</span></li>
+                <li><span class="profile-initials">PR</span><span>Pedro Reyes</span><span class="profile-role">Non-teaching Staff</span></li>
+            </ul>
+        </section>
+        <section class="portal-card section-spacer" aria-labelledby="navigation-title">
+            <div class="section-heading"><h2 id="navigation-title">Navigation</h2></div>
+            <ul class="action-list"><li><a href="/admin/dashboard">Dashboard</a></li><li><a href="/admin/users">Manage Users</a></li><li><a href="/admin/teachers">Manage Teachers</a></li><li><a href="/admin/settings">System Settings</a></li></ul>
+        </section>
+        <footer class="portal-footer">ZSA Campus <span>|</span> Administration</footer>
+    </main>
+</body>
+</html>

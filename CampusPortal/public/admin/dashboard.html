@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102e3b">
+    <title>Admin Dashboard | ZSA Campus</title>
+    <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+    <header class="portal-header">
+        <a class="portal-brand" href="/"><span class="brand-mark">Z</span><span>ZSA <strong>CAMPUS</strong></span></a>
+        <nav class="portal-nav" aria-label="Administration navigation">
+            <a class="active" href="/admin/dashboard" aria-current="page">Admin Dashboard</a>
+            <a href="/admin/users">Manage Users</a>
+            <a href="/admin/teachers">Teacher Management</a>
+            <a href="/admin/settings">System Settings</a>
+        </nav>
+    </header>
+    <main class="portal-main">
+        <section class="page-heading">
+            <div><h1>Administrator Dashboard</h1><p class="intro-copy">Welcome to the Campus Portal Administration System.</p></div>
+            <div class="hero-illustration" aria-hidden="true"><span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span><span class="grade-sheet sheet-back"></span><span class="grade-sheet sheet-front"><i></i><i></i><i></i><i></i></span><span class="grade-seal"></span></div>
+        </section>
+        <section class="portal-card section-spacer" aria-labelledby="sample-info-title">
+            <h2 id="sample-info-title">Sample Information</h2>
+            <div class="metric-row">
+                <article class="metric-card"><p class="metric-label">Total registered users:</p><p class="metric-value">250</p></article>
+                <article class="metric-card"><p class="metric-label">System status:</p><p class="metric-value status-online">Operational</p></article>
+            </div>
+        </section>
+        <section class="portal-grid">
+            <article class="portal-card">
+                <h2>Navigation</h2>
+                <ul class="action-list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/admin/dashboard">Dashboard</a></li>
+                    <li><a href="/admin/users">Manage Users</a></li>
+                    <li><a href="/admin/teachers">Teacher Management</a></li>
+                    <li><a href="/admin/settings">System Settings</a></li>
+                    <li><a href="/api/students">Student API (JSON)</a></li>
+                    <li><a href="/api/teachers">Teacher API (JSON)</a></li>
+                </ul>
+            </article>
+            <article class="portal-card api-card">
+                <h2>Student REST API</h2>
+                <p>Try these endpoints with Postman or another API client:</p>
+                <ul class="api-list">
+                    <li>GET /api/students - list all students</li>
+                    <li>GET /api/students/:id - get one student</li>
+                    <li>POST /api/students - add a student using a JSON request body</li>
+                    <li>PUT /api/students/:id - replace a student's data using a JSON request body</li>
+                    <li>DELETE /api/students/:id - delete a student</li>
+                </ul>
+                <p>Example JSON body for POST or PUT (the API assigns the ID):</p>
+                <pre class="api-example">{
+  "name": "New Student",
+  "course": "BSIT",
+  "yearLevel": 1
+}</pre>
+                <p class="notice">Student data is kept in memory and resets when the server restarts.</p>
+            </article>
+        </section>
+        <footer class="portal-footer">ZSA Campus</footer>
+    </main>
+</body>
+</html>

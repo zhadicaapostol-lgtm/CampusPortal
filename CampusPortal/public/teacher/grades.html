@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d3a">
+    <title>Grade Management | ZSA Campus</title>
+    <link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body>
+    <header class="portal-header">
+        <a class="portal-brand" href="/teacher/dashboard"><span class="brand-mark">Z</span><span>ZSA <strong>CAMPUS</strong></span></a>
+        <nav class="portal-nav" aria-label="Teacher navigation">
+            <a href="/teacher/dashboard">Dashboard</a>
+            <a href="/teacher/classes">My Classes</a>
+            <a class="active" href="/teacher/grades" aria-current="page">Manage Grades</a>
+        </nav>
+    </header>
+
+    <main class="portal-main">
+        <div class="breadcrumbs"><a href="/teacher/dashboard">Teacher portal</a><span aria-hidden="true">/</span><span>Grades</span></div>
+
+        <section class="page-heading">
+            <div>
+                <h1>Grade Management</h1>
+                <p class="intro-copy">View sample student grades for your assigned subjects.</p>
+            </div>
+            <div class="hero-illustration" aria-hidden="true">
+                <span class="hero-orbit orbit-one"></span>
+                <span class="hero-orbit orbit-two"></span>
+                <span class="grade-sheet sheet-back"></span>
+                <span class="grade-sheet sheet-front"><i></i><i></i><i></i><i></i></span>
+                <span class="grade-seal">✓</span>
+            </div>
+        </section>
+
+        <section class="grades-card" aria-labelledby="grades-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="grades-title">Sample Grade Records</h2>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Student</th>
+                            <th scope="col">Class</th>
+                            <th scope="col">Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="student-avatar avatar-teal">JD</span><span class="student-cell"><strong>Juan Dela Cruz</strong></span></td>
+                            <td><span class="class-tag">BSIT 3A</span></td>
+                            <td><strong class="grade-value">1.50</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span class="student-avatar avatar-blue">AR</span><span class="student-cell"><strong>Ana Reyes</strong></span></td>
+                            <td><span class="class-tag">BSIT 3A</span></td>
+                            <td><strong class="grade-value">1.75</strong></td>
+                        </tr>
+                        <tr>
+                            <td><span class="student-avatar avatar-violet">MS</span><span class="student-cell"><strong>Mark Santos</strong></span></td>
+                            <td><span class="class-tag">BSIT 3A</span></td>
+                            <td><strong class="grade-value">2.00</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="portal-footer">ZSA Campus</footer>
+    </main>
+</body>
+</html>

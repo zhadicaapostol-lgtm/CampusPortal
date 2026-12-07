@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records | ZSA Campus</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/students.css">
+    <link rel="stylesheet" href="/campus-ui.css">
+    <script src="/students.js" defer></script>
+</head>
+<body class="student-records-page">
+    <header class="site-header">
+        <a class="brand" href="/">ZSA CAMPUS</a>
+        <nav aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/contact">Contact</a>
+            <a href="/dashboard">Dashboard</a>
+            <a class="active" href="/students">Students</a>
+            <a href="/teachers">Teachers</a>
+        </nav>
+    </header>
+
+    <main class="student-page">
+        <section class="student-intro">
+            <div>
+                <p class="intro-label"><span class="status-dot"></span> Campus administration</p>
+                <h1>Student Management</h1>
+                <p>Manage student information and keep records up to date.</p>
+            </div>
+            <span class="intro-tag">RECORDS <strong> / </strong> STUDENTS</span>
+        </section>
+
+        <div class="student-layout">
+            <section class="student-card form-card" aria-labelledby="form-title">
+                <div class="card-heading">
+                    <div>
+                        <p class="card-kicker">RECORD MANAGEMENT</p>
+                        <h2 id="form-title">Add student</h2>
+                    </div>
+                </div>
+
+                <form id="student-form">
+                    <div class="form-field">
+                        <label for="name">Full name</label>
+                        <input id="name" name="name" type="text" placeholder="Juan de la Cruz" autocomplete="name" required maxlength="100">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email address</label>
+                        <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required maxlength="254">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="course">Course</label>
+                        <input id="course" name="course" type="text" list="course-options" placeholder="Select or enter a course" required maxlength="80">
+                        <datalist id="course-options">
+                            <option value="BSIT"></option>
+                            <option value="BSBA"></option>
+                        </datalist>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="yearLevel">Year level</label>
+                        <select id="yearLevel" name="yearLevel" required>
+                            <option value="">Choose a year level</option>
+                            <option value="1">1st year</option>
+                            <option value="2">2nd year</option>
+                            <option value="3">3rd year</option>
+                            <option value="4">4th year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="primary-button" id="submit-button" type="submit">Add student</button>
+                        <button class="text-button" id="cancel-edit" type="button" hidden>Cancel</button>
+                    </div>
+                    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="student-card records-card" aria-labelledby="records-title">
+                <div class="card-heading records-heading">
+                    <div>
+                        <p class="card-kicker">DIRECTORY</p>
+                        <h2 id="records-title">All students</h2>
+                    </div>
+                    <div class="record-tools">
+                        <label class="visually-hidden" for="student-search">Search students</label>
+                        <input id="student-search" type="search" placeholder="Search students..." autocomplete="off">
+                        <button class="refresh-button" id="refresh-students" type="button">Refresh list</button>
+                    </div>
+                </div>
+                <p id="list-message" class="list-message" role="status" aria-live="polite"></p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Course</th>
+                                <th scope="col">Year</th>
+                                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-list">
+                            <tr><td class="empty-state" colspan="6">Loading student records…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

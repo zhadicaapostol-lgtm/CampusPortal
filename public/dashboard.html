@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ZSA Campus</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <header class="site-header">
+        <a class="brand" href="/">ZSA CAMPUS</a>
+        <nav aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/contact">Contact</a>
+            <a class="active" href="/dashboard">Dashboard</a>
+            <a href="/students">Students</a>
+            <a href="/teachers">Teachers</a>
+        </nav>
+    </header>
+    <main class="page-shell dashboard-shell">
+        <section class="page-intro dashboard-hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Campus administration</p>
+                <h1>Dashboard</h1>
+                <p class="lead">Choose a directory to view and manage records.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <span class="art-disc"></span>
+                <span class="art-loop"></span>
+                <span class="art-spark art-spark-one"></span>
+                <span class="art-spark art-spark-two"></span>
+                <span class="art-tile art-tile-back"></span>
+                <span class="art-tile art-tile-front">
+                    <i class="art-tile-accent"></i>
+                    <i class="art-tile-line art-tile-line-long"></i>
+                    <i class="art-tile-line art-tile-line-short"></i>
+                    <i class="art-tile-block"></i>
+                    <i class="art-tile-block art-tile-block-small"></i>
+                </span>
+            </div>
+        </section>
+        <section class="card-grid" aria-label="Record directories">
+            <article class="feature-card">
+                <span class="feature-mark" aria-hidden="true">S</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <h2>Students</h2>
+                <p>Manage course and year-level records.</p>
+                <a class="primary-link" href="/students">View students</a>
+            </article>
+            <article class="feature-card">
+                <span class="feature-mark feature-mark-teacher" aria-hidden="true">T</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+                <h2>Teachers</h2>
+                <p>Manage department and subject records.</p>
+                <a class="primary-link" href="/teachers">View teachers</a>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

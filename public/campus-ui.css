@@ -1,0 +1,283 @@
+.contact-route,
+.student-records-page,
+.teacher-records-page {
+    --campus-ink: #232448;
+    --campus-muted: #73768f;
+    --campus-primary: #5a58d6;
+    --campus-primary-dark: #4745bd;
+    --campus-border: #e5e7f3;
+    color: var(--campus-ink);
+    background:
+        radial-gradient(ellipse at 88% 0%, rgb(220 215 255 / 32%), transparent 31rem),
+        #f6f7fc;
+}
+
+.contact-route .site-header,
+.student-records-page .site-header,
+.teacher-records-page .site-header {
+    min-height: 78px;
+    padding: 12px max(32px, calc((100% - 1320px) / 2));
+    border-bottom: 1px solid #ececf5;
+    color: var(--campus-ink);
+    background: rgb(255 255 255 / 94%);
+    box-shadow: 0 6px 22px rgb(38 39 81 / 5%);
+    backdrop-filter: blur(14px);
+}
+
+.contact-route .brand,
+.student-records-page .brand,
+.teacher-records-page .brand { color: #29294f; }
+
+.contact-route .brand::before,
+.student-records-page .brand::before,
+.teacher-records-page .brand::before {
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(145deg, #716feb, #4d4abd);
+    box-shadow: 0 5px 12px rgb(87 83 208 / 25%);
+}
+
+.contact-route nav,
+.student-records-page nav,
+.teacher-records-page nav { gap: 6px; }
+
+.contact-route nav a,
+.student-records-page nav a,
+.teacher-records-page nav a {
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #696b83;
+    font-size: 13px;
+    transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.contact-route nav a:hover,
+.contact-route nav a:focus-visible,
+.contact-route nav a.active,
+.student-records-page nav a:hover,
+.student-records-page nav a:focus-visible,
+.student-records-page nav a.active,
+.teacher-records-page nav a:hover,
+.teacher-records-page nav a:focus-visible,
+.teacher-records-page nav a.active {
+    color: #504ec2;
+    background: #f0efff;
+}
+
+.contact-route nav a:hover,
+.student-records-page nav a:hover,
+.teacher-records-page nav a:hover { transform: translateY(-1px); }
+
+.contact-shell {
+    width: min(1280px, calc(100% - 72px));
+    padding: 48px 0 72px;
+}
+
+.contact-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 286px;
+    margin: 0 0 22px;
+    padding: clamp(38px, 5vw, 58px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 28px;
+    background: linear-gradient(112deg, #28294f 0%, #3d3c82 58%, #6259c9 100%);
+    box-shadow: 0 24px 54px rgb(47 47 111 / 17%);
+}
+
+.contact-hero::before {
+    position: absolute;
+    z-index: -1;
+    top: -160px;
+    right: 5%;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 32px rgb(255 255 255 / 3%), 0 0 0 66px rgb(255 255 255 / 2%);
+    content: "";
+}
+
+.contact-hero .eyebrow {
+    margin-bottom: 18px;
+    border-color: rgb(255 255 255 / 18%);
+    color: #dedcff;
+    background: rgb(255 255 255 / 8%);
+}
+
+.contact-hero h1 { color: #fff; font-size: clamp(42px, 5vw, 60px); }
+.contact-hero .lead { max-width: 650px; color: rgb(240 239 255 / 80%); }
+
+.contact-page .contact-card {
+    max-width: 920px;
+    padding: 30px 32px;
+    border: 1px solid var(--campus-border);
+    border-left: 4px solid #ffad7a;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgb(38 39 81 / 6%);
+}
+
+.contact-page .contact-card h2 { margin-bottom: 10px; color: var(--campus-ink); }
+.contact-page .contact-card p:not(.card-kicker) { color: var(--campus-muted); line-height: 1.75; }
+
+.student-page,
+.teacher-page {
+    width: min(1320px, calc(100% - 72px));
+    padding: 38px 0 72px;
+}
+
+.student-intro,
+.teacher-intro {
+    margin-bottom: 22px;
+    padding: 24px 28px;
+    align-items: center;
+    border: 1px solid var(--campus-border);
+    border-radius: 20px;
+    background: linear-gradient(115deg, #fff, #f5f4ff);
+    box-shadow: 0 9px 24px rgb(38 39 81 / 4%);
+}
+
+.intro-label { color: #6866cd; }
+.status-dot { background: #7875ed; box-shadow: 0 0 0 4px rgb(120 117 237 / 14%); }
+.student-intro h1, .teacher-intro h1 { color: var(--campus-ink); }
+.student-intro > div > p:last-child, .teacher-intro > div > p:last-child { color: var(--campus-muted); }
+
+.intro-tag {
+    border-color: #e1e0ff;
+    border-radius: 10px;
+    color: #5d5ba7;
+    background: #f0efff;
+}
+
+.intro-tag strong { color: #7774df; }
+
+.student-card,
+.teacher-card {
+    padding: 24px;
+    border: 1px solid var(--campus-border);
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgb(38 39 81 / 6%);
+}
+
+.records-card { padding: 23px 20px; }
+.card-heading h2 { color: var(--campus-ink); }
+.card-kicker { color: #797b98; }
+.form-card .card-heading { border-color: #ececf5; }
+
+.form-field label { color: #41435f; }
+.student-page :is(input, select, button),
+.teacher-page :is(input, select, button) { font-family: inherit; }
+
+#student-form input,
+#student-form select,
+#student-search,
+#teacher-form input,
+#teacher-form select,
+#teacher-search {
+    min-height: 44px;
+    border-color: #dedfee;
+    border-radius: 10px;
+    color: var(--campus-ink);
+    background: #fafaff;
+}
+
+#student-form input::placeholder,
+#student-search::placeholder,
+#teacher-form input::placeholder,
+#teacher-search::placeholder { color: #a0a1b5; }
+
+#student-form :is(input, select):focus,
+#student-search:focus,
+#teacher-form :is(input, select):focus,
+#teacher-search:focus {
+    border-color: #7774df;
+    outline: 0;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgb(90 88 214 / 14%);
+}
+
+.primary-button {
+    min-height: 44px;
+    border-radius: 10px;
+    background: var(--campus-primary);
+    box-shadow: 0 6px 14px rgb(90 88 214 / 17%);
+}
+
+.primary-button:hover { background: var(--campus-primary-dark); box-shadow: 0 8px 18px rgb(90 88 214 / 23%); }
+.text-button { color: #686b8c; }
+.text-button:hover, .row-button:hover { color: var(--campus-primary); }
+.form-message[data-kind="success"], .list-message[data-kind="success"] { color: #3d8c79; }
+
+.record-tools { gap: 9px; }
+#student-search, #teacher-search { min-height: 40px; background: #fff; }
+
+.refresh-button {
+    min-height: 40px;
+    border-color: #e1e0ff;
+    border-radius: 10px;
+    color: #5755c3;
+    background: #f3f2ff;
+}
+
+.refresh-button:hover { border-color: #b8b6f2; background: #eae9ff; }
+
+.table-wrap { border-color: #e7e7f1; border-radius: 12px; }
+.student-page table { min-width: 640px; }
+.teacher-page table { min-width: 680px; }
+th { color: #747694; background: #f5f5fc; }
+th, td { border-bottom-color: #ededef; }
+td { color: #5c5e78; }
+tbody tr:hover { background: #f8f8ff; }
+.student-name, .teacher-name { color: #303154; }
+.student-id, .teacher-id { color: #898ba4; }
+
+.row-button {
+    border-color: #e1e2ef;
+    border-radius: 8px;
+    color: #5c5e85;
+    background: #fff;
+}
+
+.row-button:hover { border-color: #c9c8f4; background: #f6f5ff; }
+.row-button.delete-button { border-color: #f0d7d9; color: #b94a51; background: #fff7f7; }
+.row-button.delete-button:hover { border-color: #d58388; color: #a13139; background: #fff0f1; }
+.empty-state { color: #8587a0; }
+.contact-route :focus-visible, .student-records-page :focus-visible, .teacher-records-page :focus-visible { outline-color: rgb(90 88 214 / 48%); }
+
+@media (max-width: 780px) {
+    .contact-route .site-header,
+    .student-records-page .site-header,
+    .teacher-records-page .site-header { min-height: auto; padding: 15px 22px; align-items: flex-start; flex-direction: column; gap: 12px; }
+
+    .contact-route nav,
+    .student-records-page nav,
+    .teacher-records-page nav { width: 100%; flex-wrap: wrap; gap: 4px; }
+
+    .contact-route nav a,
+    .student-records-page nav a,
+    .teacher-records-page nav a { padding: 8px 10px; }
+
+    .contact-shell { width: calc(100% - 40px); padding-top: 32px; }
+    .contact-hero { min-height: 250px; padding: 34px 30px; }
+    .student-page, .teacher-page { width: calc(100% - 40px); padding-top: 30px; }
+    .student-intro, .teacher-intro { padding: 21px 22px; }
+}
+
+@media (max-width: 520px) {
+    .contact-route .site-header,
+    .student-records-page .site-header,
+    .teacher-records-page .site-header { padding-right: 16px; padding-left: 16px; }
+
+    .contact-shell, .student-page, .teacher-page { width: calc(100% - 32px); }
+    .contact-hero { min-height: 230px; padding: 28px 23px; border-radius: 22px; }
+    .contact-hero h1 { font-size: 42px; }
+    .contact-page .contact-card { padding: 24px; }
+    .student-intro, .teacher-intro { align-items: flex-start; padding: 20px; border-radius: 17px; }
+    .student-card, .teacher-card, .records-card { padding: 18px; border-radius: 16px; }
+}
