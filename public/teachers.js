@@ -7,8 +7,14 @@ const formMessage = document.querySelector('#form-message');
 const listMessage = document.querySelector('#list-message');
 const teacherSearch = document.querySelector('#teacher-search');
 
+const demoTeachers = [
+    { _id: 'demo-teacher-001', name: 'Morgan Lee', email: 'teacher1@example.com', department: 'Information Technology', subject: 'Web Development' },
+    { _id: 'demo-teacher-002', name: 'Riley Cruz', email: 'teacher2@example.com', department: 'Business', subject: 'Management' },
+    { _id: 'demo-teacher-003', name: 'Taylor Quinn', email: 'teacher3@example.com', department: 'Information Technology', subject: 'Database Systems' },
+];
+
 let editingTeacherId = null;
-let allTeachers = [];
+let allTeachers = demoTeachers.map((teacher) => ({ ...teacher }));
 
 function showMessage(element, message = '', kind = '') {
     element.textContent = message;
@@ -19,24 +25,6 @@ function showMessage(element, message = '', kind = '') {
     }
 }
 
-async function requestTeachers(url, options = {}) {
-    const response = await fetch(url, {
-        ...options,
-        credentials: 'same-origin',
-        headers: {
-            ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-            ...options.headers,
-        },
-    });
-
-    if (!response.ok) {
-        const result = await response.json().catch(() => ({}));
-        throw new Error(result.message || 'The request could not be completed.');
-    }
-
-    return response.status === 204 ? null : response.json();
-}
-
 function addCell(row, value, className = '') {
     const cell = document.createElement('td');
     cell.textContent = value ?? '';
@@ -45,7 +33,7 @@ function addCell(row, value, className = '') {
     return cell;
 }
 
-function renderTeachers(teachers, emptyMessage = 'No teacher records yet.') {
+function renderTeachers(teachers, emptyMessage = 'No sample teacher records.') {
     teacherList.replaceChildren();
 
     if (teachers.length === 0) {
@@ -58,7 +46,7 @@ function renderTeachers(teachers, emptyMessage = 'No teacher records yet.') {
 
     for (const teacher of teachers) {
         const row = document.createElement('tr');
-        const idCell = addCell(row, `${teacher._id.slice(0, 8)}…`, 'teacher-id');
+        const idCell = addCell(row, teacher._id.slice(-6), 'teacher-id');
         idCell.title = teacher._id;
         addCell(row, teacher.name, 'teacher-name');
         addCell(row, teacher.email);
@@ -93,22 +81,12 @@ function renderFilteredTeachers() {
             .some((value) => String(value).toLocaleLowerCase().includes(query))
     );
 
-    renderTeachers(filteredTeachers, query ? 'No teachers match your search.' : 'No teacher records yet.');
+    renderTeachers(filteredTeachers, query ? 'No sample teachers match your search.' : 'No sample teacher records.');
 }
 
-async function loadTeachers() {
-    showMessage(listMessage, 'Loading teacher records...');
-
-    try {
-        const result = await requestTeachers('/api/teachers?limit=100');
-        allTeachers = Array.isArray(result) ? result : (result.teachers || []);
-        renderFilteredTeachers();
-        showMessage(listMessage);
-    } catch (error) {
-        allTeachers = [];
-        renderTeachers([]);
-        showMessage(listMessage, error.message, 'error');
-    }
+function loadTeachers() {
+    renderFilteredTeachers();
+    showMessage(listMessage, 'Public demo: sample records only. Changes reset when this page is refreshed.');
 }
 
 function beginEdit(teacher) {
@@ -117,7 +95,7 @@ function beginEdit(teacher) {
     teacherForm.elements.email.value = teacher.email;
     teacherForm.elements.department.value = teacher.department;
     teacherForm.elements.subject.value = teacher.subject;
-    formTitle.textContent = 'Update teacher';
+    formTitle.textContent = 'Update sample teacher';
     submitButton.textContent = 'Save changes';
     cancelEditButton.hidden = false;
     showMessage(formMessage, `Editing ${teacher.name}.`);
@@ -127,28 +105,23 @@ function beginEdit(teacher) {
 function resetForm() {
     editingTeacherId = null;
     teacherForm.reset();
-    formTitle.textContent = 'Add teacher';
-    submitButton.textContent = 'Add teacher';
+    formTitle.textContent = 'Add sample teacher';
+    submitButton.textContent = 'Add sample teacher';
     cancelEditButton.hidden = true;
     showMessage(formMessage);
 }
 
-async function deleteTeacher(teacher) {
-    if (!window.confirm(`Are you sure you want to delete ${teacher.name}'s teacher record? This action cannot be undone.`)) return;
+function deleteTeacher(teacher) {
+    if (!window.confirm(`Remove ${teacher.name} from this demo? This will not change the database.`)) return;
 
-    try {
-        await requestTeachers(`/api/teachers/${encodeURIComponent(teacher._id)}`, { method: 'DELETE' });
-        if (editingTeacherId === teacher._id) resetForm();
-        showMessage(listMessage, `${teacher.name} was deleted.`, 'success');
-        await loadTeachers();
-    } catch (error) {
-        showMessage(listMessage, error.message, 'error');
-    }
+    allTeachers = allTeachers.filter((record) => record._id !== teacher._id);
+    if (editingTeacherId === teacher._id) resetForm();
+    loadTeachers();
+    showMessage(formMessage, 'Sample record removed from this demo.', 'success');
 }
 
-teacherForm.addEventListener('submit', async (event) => {
+teacherForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    showMessage(formMessage, 'Saving teacher...');
 
     const data = new FormData(teacherForm);
     const teacher = {
@@ -157,27 +130,21 @@ teacherForm.addEventListener('submit', async (event) => {
         department: data.get('department').trim(),
         subject: data.get('subject').trim(),
     };
-    const wasEditing = Boolean(editingTeacherId);
-    const url = wasEditing
-        ? `/api/teachers/${encodeURIComponent(editingTeacherId)}`
-        : '/api/teachers';
 
-    try {
-        await requestTeachers(url, {
-            method: wasEditing ? 'PUT' : 'POST',
-            body: JSON.stringify(teacher),
-        });
-        const successMessage = wasEditing ? 'Teacher details updated.' : 'Teacher added successfully.';
-        resetForm();
-        showMessage(formMessage, successMessage, 'success');
-        await loadTeachers();
-    } catch (error) {
-        showMessage(formMessage, error.message, 'error');
+    if (editingTeacherId) {
+        allTeachers = allTeachers.map((record) =>
+            record._id === editingTeacherId ? { ...teacher, _id: record._id } : record
+        );
+    } else {
+        allTeachers.unshift({ ...teacher, _id: `demo-teacher-${Date.now()}` });
     }
+
+    resetForm();
+    showMessage(formMessage, 'Sample record updated in this demo only.', 'success');
+    loadTeachers();
 });
 
 cancelEditButton.addEventListener('click', resetForm);
 document.querySelector('#refresh-teachers').addEventListener('click', loadTeachers);
 teacherSearch.addEventListener('input', renderFilteredTeachers);
-
 loadTeachers();

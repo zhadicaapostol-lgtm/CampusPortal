@@ -54,8 +54,8 @@ function sendLegacyPage(filename) {
 app.get(['/', '/home'], sendLegacyPage('home.html'));
 app.get('/contact', sendLegacyPage('contact.html'));
 app.get('/dashboard', sendLegacyPage('dashboard.html'));
-app.get('/students', requireAdminAuth, sendLegacyPage('students.html'));
-app.get('/teachers', requireAdminAuth, sendLegacyPage('teachers.html'));
+app.get('/students', sendLegacyPage('students.html'));
+app.get('/teachers', sendLegacyPage('teachers.html'));
 
 // Keep HTML behind named routes so direct .html URLs cannot bypass page access checks.
 app.use((req, res, next) => {
