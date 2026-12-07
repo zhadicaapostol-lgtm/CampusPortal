@@ -3,6 +3,7 @@ require('dotenv').config();
 
 const express = require('express');
 const path = require('node:path');
+const mongoose = require('mongoose');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,6 +15,7 @@ const staffRoutes = require('./routes/staffRoutes');
 const apiStudentRoutes = require('./routes/apiStudentRoutes');
 const apiTeacherRoutes = require('./routes/apiTeacherRoutes');
 const connectToDatabase = require('./config/database');
+const requireAdminAuth = require('./middleware/requireAdminAuth');
 const maintenanceMiddleware = require('./middleware/maintenanceMiddleware');
 const requestLogger = require('./middleware/requestLogger');
 
@@ -21,9 +23,18 @@ app.use(requestLogger);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
+app.get('/health', (req, res) => {
+    if (mongoose.connection.readyState !== 1) {
+        return res.status(503).json({ status: 'unavailable', database: 'disconnected' });
+    }
+
+    res.json({ status: 'ok', database: 'connected' });
+});
+
 app.use(maintenanceMiddleware);
 app.use('/assets', express.static(path.join(__dirname, 'public', 'assets')));
 
+app.use(['/admin', '/api/students', '/api/teachers'], requireAdminAuth);
 app.use('/admin', adminRoutes);
 app.use('/student', studentRoutes);
 app.use('/teacher', teacherRoutes);
@@ -123,8 +134,8 @@ app.use((error, req, res, next) => {
 async function startServer() {
     try {
         await connectToDatabase();
-        app.listen(PORT, () => {
-            console.log(`Campus Portal running at http://localhost:${PORT}`);
+        app.listen(PORT, '0.0.0.0', () => {
+            console.log(`Campus Portal listening on port ${PORT}`);
         });
     } catch (error) {
         console.error('Could not connect to MongoDB:', error.message);
