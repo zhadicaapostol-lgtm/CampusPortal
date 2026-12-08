@@ -7,7 +7,7 @@ async function connectToDatabase() {
     }
 
     await mongoose.connect(uri);
-    console.log(`Connected to MongoDB database: ${mongoose.connection.name}`);
+    console.log(`Connected to MongoDB database: ${mongoose.connection.db?.databaseName || 'connected'}`);
 }
 
 module.exports = connectToDatabase;

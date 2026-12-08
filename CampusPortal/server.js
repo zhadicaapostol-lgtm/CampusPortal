@@ -8,8 +8,8 @@ const mongoose = require('mongoose');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const legacyPublicDirectory = path.join(__dirname, '..', 'public');
-const isPublicDemo = process.env.NODE_ENV !== 'development';
-const bindHost = isPublicDemo ? '0.0.0.0' : '127.0.0.1';
+const requiresAdminAuth = process.env.NODE_ENV !== 'development';
+const bindHost = requiresAdminAuth ? '0.0.0.0' : '127.0.0.1';
 
 const adminRoutes = require('./routes/adminRoutes');
 const studentRoutes = require('./routes/studentRoutes');
@@ -22,7 +22,9 @@ const requireAdminAuth = require('./middleware/requireAdminAuth');
 const maintenanceMiddleware = require('./middleware/maintenanceMiddleware');
 const requestLogger = require('./middleware/requestLogger');
 
-app.use(requestLogger);
+if (process.env.NODE_ENV === 'production') {
+    app.use(requestLogger);
+}
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
@@ -36,17 +38,20 @@ app.get('/health', (req, res) => {
 
 app.get('/runtime-config', (req, res) => {
     res.set('Cache-Control', 'no-store');
-    res.json({ demoMode: isPublicDemo });
+    res.json({
+        demoMode: false,
+        database: mongoose.connection.db?.databaseName || 'connected',
+    });
 });
 
 app.use(maintenanceMiddleware);
 app.use('/assets', express.static(path.join(__dirname, 'public', 'assets')));
 
-const requireRecordAuth = isPublicDemo
+const requireRecordAuth = requiresAdminAuth
     ? requireAdminAuth
     : (req, res, next) => next();
 
-app.use(['/admin', '/api/students', '/api/teachers'], requireRecordAuth);
+app.use(['/admin', '/students', '/teachers', '/api/students', '/api/teachers'], requireRecordAuth);
 app.use('/admin', adminRoutes);
 app.use('/student', studentRoutes);
 app.use('/teacher', teacherRoutes);

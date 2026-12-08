@@ -10,7 +10,7 @@ async function updateLocalModeCopy() {
             element.textContent = element.dataset.localText;
         });
     } catch {
-        // Keep the safe public-demo wording if the mode endpoint is unavailable.
+        // Keep the default page copy if the mode endpoint is unavailable.
     }
 }
 

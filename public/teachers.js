@@ -114,12 +114,12 @@ async function loadTeachers() {
         return;
     }
 
-    showMessage(listMessage, 'Loading local teacher records...');
+    showMessage(listMessage, 'Loading teacher records from MongoDB...');
     try {
         const result = await requestTeachers('/api/teachers?limit=100');
         allTeachers = Array.isArray(result) ? result : (result.teachers || []);
         renderFilteredTeachers();
-        showMessage(listMessage, 'Showing records from your local MongoDB database.');
+        showMessage(listMessage, 'Showing records from the connected MongoDB database.');
     } catch (error) {
         allTeachers = [];
         renderFilteredTeachers();
@@ -219,10 +219,10 @@ async function initializeTeacherPage() {
         const config = await response.json();
         demoMode = config.demoMode === true;
 
-        modeLabel.textContent = demoMode ? 'Public demo' : 'Local development';
+        modeLabel.textContent = demoMode ? 'Public demo' : `MongoDB: ${config.database}`;
         pageDescription.textContent = demoMode
             ? 'Explore fictional sample records. This public demo is not connected to the teacher database.'
-            : 'Manage teacher records in your local MongoDB database. Changes save while the local server is running.';
+            : 'Manage teacher records stored in the connected MongoDB database.';
         recordsTitle.textContent = demoMode ? 'Sample teachers' : 'All teachers';
         resetForm();
         allTeachers = demoMode ? demoTeachers.map((teacher) => ({ ...teacher })) : [];

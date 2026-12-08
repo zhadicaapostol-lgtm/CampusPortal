@@ -100,7 +100,7 @@ async function startServer() {
         await mongoose.connect(mongoUri);
 
         console.log("MongoDB Connected!");
-        console.log("Database:", mongoose.connection.name);
+        console.log("Database:", mongoose.connection.db?.databaseName || "connected");
 
         app.listen(PORT, "0.0.0.0", () => {
             console.log(`Server running on port ${PORT}`);
