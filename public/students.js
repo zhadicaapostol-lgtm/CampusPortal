@@ -129,7 +129,7 @@ function beginEdit(student) {
 function resetForm() {
     editingStudentId = null;
     studentForm.reset();
-    formTitle.textContent = 'Add student';
+    formTitle.textContent = 'Mag dagdag ng student';
     submitButton.textContent = 'Add student';
     cancelEditButton.hidden = true;
     showMessage(formMessage);
